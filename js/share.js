@@ -1,4 +1,5 @@
 (function(){
+  try{var k=new URLSearchParams(location.search).get('kind');var sel=document.getElementById('kind');if(k&&sel&&sel.querySelector('option[value="'+k+'"]'))sel.value=k}catch(e){}
   var form=document.getElementById('share'),input=document.getElementById('photo'),prev=document.getElementById('preview'),msg=document.getElementById('msg'),btn=document.getElementById('send'),small=null;
   function shrink(file){return new Promise(function(res,rej){
     var img=new Image(),url=URL.createObjectURL(file);

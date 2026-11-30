@@ -4,7 +4,7 @@ module.exports = async (req, res) => {
   const b = req.body || {};
   if (b.company) return res.status(200).json({ ok: true });
   const first = clean(b.first_name, 30), state = clean(b.state, 40), story = clean(b.story, 200), email = clean(b.email, 120);
-  const kind = ['flop', 'proud', 'then'].includes(b.kind) ? b.kind : 'proud';
+  const kind = ['flop', 'proud', 'then', 'made'].includes(b.kind) ? b.kind : 'proud';
   const photo = String(b.photo || '');
   const m = photo.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/);
   if (!first || !state || !story || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || b.consent !== 'yes' || !m || m[2].length > 3500000)
