@@ -14,6 +14,7 @@
 .listen p,.listen li{font-size:1.2rem}
 .listen blockquote{margin:24px 0;padding:20px 24px;background:var(--paper);border-left:8px solid var(--mustard);border-radius:8px;font-size:1.3rem;font-style:italic}
 .listen audio{width:100%;min-height:64px;margin:12px 0}
+.playbig{display:block;width:100%;min-height:72px;font-size:1.4rem;margin:16px 0 4px}
 .listen .soon{background:var(--sand);border-radius:10px;padding:18px 22px;font-size:1.15rem}
 .listen .nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
 .listen .nav a{min-height:52px;display:inline-flex;align-items:center}
@@ -33,12 +34,13 @@
 <p class="kicker">Grandma's Depression-Era Kitchen · Recipe 12</p>
 <h1>Leftover Mashed Potato Pancakes</h1>
 <p>Thank you for scanning, honey. Press play and Grandma will tell you the story of this dish while you cook. Your recipe is right there in the book, on the same page as the code.</p>
+<button type="button" class="btn big playbig" id="pb" aria-controls="gv">&#9654; Play Grandma&rsquo;s story</button>
 <audio id="gv" controls preload="none"><source src="/audio/g/12.mp3" type="audio/mpeg"></audio>
 <p class="soon" id="soon" hidden>Grandma is still recording this one. Come back soon, the same code will play her voice. In the meantime, here is what she wrote:</p>
 <blockquote>&ldquo;Cold mashed potatoes in the icebox meant a treat for breakfast. Mother fried them crisp in the cast iron, and we fought over the last one.&rdquo;</blockquote>
 <p><a class="btn big" href="/share.html?kind=made">I made it! Show Grandma my plate</a></p>
 <p class="nav"><a href="/g/11">&larr; Recipe 11</a> <a href="/listen">How to scan the code</a> <a href="/g/">All 50 recipes</a> <a href="/g/13">Recipe 13 &rarr;</a> </p>
-<script>(function(){var a=document.getElementById('gv'),s=a.querySelector('source'),n=document.getElementById('soon');function f(){n.hidden=false;a.hidden=true}s.addEventListener('error',f);fetch(s.src,{method:'HEAD'}).then(function(r){if(!r.ok)f()}).catch(function(){})})();</script>
+<script>(function(){var a=document.getElementById('gv'),s=a.querySelector('source'),n=document.getElementById('soon');var b=document.getElementById('pb'),P='\u25B6 Play Grandma\u2019s story';function f(){n.hidden=false;a.hidden=true;b.hidden=true}b.addEventListener('click',function(){if(a.paused){a.play()}else{a.pause()}});a.addEventListener('play',function(){b.textContent='\u275A\u275A Pause'});a.addEventListener('pause',function(){b.textContent=a.ended?'\u25B6 Play it again':P});s.addEventListener('error',f);fetch(s.src,{method:'HEAD'}).then(function(r){if(!r.ok)f()}).catch(function(){})})();</script>
 </div></section>
 </main>
 <footer class="site"><div class="wrap">
